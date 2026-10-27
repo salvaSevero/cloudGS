@@ -1196,9 +1196,9 @@
 <ul>
 <li>
 <p>Se trata de un recurso que permite <strong>repartir el tráfico</strong> entre varios nodos:</p>
-<p>🔥 Dicho nodos pueden estar en diferentes <strong>zonas de disponibilidad</strong>.</p>
+<p>🔥 Dichos nodos pueden estar en diferentes <strong>zonas de disponibilidad</strong>.</p>
 <p>🔥 Dota al servicio de <strong>redundancia</strong> en caso de que uno de los recursos tenga algún problema.</p>
-<p>🔥 Permite una mayor eficiencia al estar trabajando varios nodos en vez de tenerlos parados únicamente con fines de respaldo.</p>
+<p>🔥 Permite una <strong>mayor eficiencia</strong> al estar trabajando varios nodos en vez de tenerlos parados únicamente con fines de respaldo.</p>
 </li>
 </ul>
 <figure>
@@ -1228,15 +1228,48 @@
 <p>Usadas principalmente para servidores que almacenan páginas webs.</p>
 </li>
 </ul>
+<h4 id="componentes">Componentes:<a class="headerlink" href="#componentes" title="Permanent link">¶</a></h4>
+<figure>
+<img src="imagenes/elb/10.png" width="700">
+</figure>
+
+<p>✅ <code>Listener</code>: Recibe las conexiones en un puerto y protocolo determinados.</p>
+<p>✅ <code>Target Group</code>: Servidores que recibirán el tráfico.</p>
+<p>✅ <code>Health check</code>: Envía una petición concreta, por ejemplo solicita la página health.html, para comprobar si el servicio web está activo.</p>
+<p>✅ <code>Reglas de enrutamiento</code>: Decide a qué grupo de servidores envía la petición.</p>
+<h4 id="ejemplos">Ejemplos.<a class="headerlink" href="#ejemplos" title="Permanent link">¶</a></h4>
+<ul>
+<li>
+<p>Una misma web podría reaccionar diferente dependiendo en la URL:</p>
+<p>🟢 <strong>/tienda</strong> ➡️ Servidores de la tienda.</p>
+<p>🟢 <strong>/api</strong> ➡️  Servidores de la API.</p>
+<p>🟢 <strong>imagenes.empresa.es</strong> ➡️ Otro grupo de servidores.</p>
+</li>
+</ul>
 <h3 id="network-load-balancer-nlb">Network Load Balancer (NLB).<a class="headerlink" href="#network-load-balancer-nlb" title="Permanent link">¶</a></h3>
 <ul>
 <li>
 <p>Balancea tráfico a nivel de capa 4 del modelo OSI (<strong>TCP / UDP</strong>). </p>
 </li>
 <li>
+<p>Es apropiado cuando necesitas manejar grandes volúmenes de conexiones.</p>
+</li>
+<li>
 <p>Usado principalmente en servidores de <strong>juegos, IoT o streaming</strong>.</p>
 </li>
 </ul>
+<figure>
+<img src="imagenes/elb/11.png" width="700">
+</figure>
+
+<details class="warning">
+<summary>TLS.</summary>
+<p>TLS permite al NLB terminar la conexión cifrada y descifrar el tráfico. </p>
+<p>Si se configura un listener TCP en el puerto 443, el NLB puede reenviar el tráfico cifrado al servidor sin descifrarlo.</p>
+<p><figure>
+   <img src="imagenes/elb/13.png" width="700">
+</figure></p>
+</details>
 <h3 id="gateway-load-balancer-glb">Gateway Load Balancer (GLB).<a class="headerlink" href="#gateway-load-balancer-glb" title="Permanent link">¶</a></h3>
 <ul>
 <li>
@@ -1246,6 +1279,52 @@
 <p>Usado en firewalls, sistemas de detección y prevención de intrusiones y sistemas de inspección profunda de paquetes.</p>
 </li>
 </ul>
+<h4 id="ejemplo">Ejemplo.<a class="headerlink" href="#ejemplo" title="Permanent link">¶</a></h4>
+<ul>
+<li>Todo el tráfico que vaya a la LAN de la empresa se balancea previamente entre un conjunto de firewalls virtuales.</li>
+</ul>
+<figure>
+<img src="imagenes/elb/12.png" width="800">
+</figure>
+
+<div class="center-table">
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Característica</th>
+<th style="text-align: center;">ALB</th>
+<th style="text-align: center;">NLB</th>
+<th style="text-align: center;">GLB</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><code>Capa OSI principal</code></td>
+<td style="text-align: center;">Capa 7 — Aplicación</td>
+<td style="text-align: center;">Capa 4 — Transporte</td>
+<td style="text-align: center;">Capa 3 — Red</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>Tráfico habitual</code></td>
+<td style="text-align: center;">HTTP / HTTPS</td>
+<td style="text-align: center;">TCP / UDP / TLS</td>
+<td style="text-align: center;">Tráfico IP</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>Enrutamiento por URL</code></td>
+<td style="text-align: center;">Sí</td>
+<td style="text-align: center;">No</td>
+<td style="text-align: center;">No</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>Ejemplo de uso</code></td>
+<td style="text-align: center;">Balancear dos servidores Apache</td>
+<td style="text-align: center;">Balancear una aplicación TCP</td>
+<td style="text-align: center;">Distribuir tráfico entre varios firewalls</td>
+</tr>
+</tbody>
+</table>
+</div>
 <div class="admonition tip">
 <p class="admonition-title">PRECIOS.</p>
 <p><a href="https://aws.amazon.com/elasticloadbalancing/pricing/">Tabla de precios de balanceadores de AWS</a></p>

@@ -1205,14 +1205,14 @@
 <h2 id="objetivo">Objetivo.<a class="headerlink" href="#objetivo" title="Permanent link">¶</a></h2>
 <p>Vamos a crear dos servicios web apache balanceados por un ELB.</p>
 <figure>
-<img src="imagenes/elb/2.png" width="400">
+<img src="imagenes/elb/2.png" width="500">
 </figure>
 
-<p><strong>Necsitaremos:</strong></p>
+<h3 id="servicios-involucrados">Servicios involucrados.<a class="headerlink" href="#servicios-involucrados" title="Permanent link">¶</a></h3>
 <ul>
-<li><strong>2 x EC2</strong> en zonas de disponibilidad diferentes.</li>
-<li>Crear un <strong>Target Group</strong> donde se agrupen dichas máquinas.</li>
-<li>Crear un <strong>Application Load Balancer (ALB)</strong>. </li>
+<li><code>EC2</code>: Máquinas en zonas de disponibilidad diferentes.</li>
+<li><code>Target Group</code>: Agrupación de las EC2.</li>
+<li><code>Application Load Balancer (ALB)</code>: Balanceador por HTTP. </li>
 </ul>
 <h2 id="practica">Práctica.<a class="headerlink" href="#practica" title="Permanent link">¶</a></h2>
 <h3 id="crear-una-maquina-ec2">Crear una máquina EC2.<a class="headerlink" href="#crear-una-maquina-ec2" title="Permanent link">¶</a></h3>
@@ -1310,7 +1310,7 @@ sudo<span class="w"> </span>systemtctl<span class="w"> </span><span class="nb">e
 <h3 id="crear-un-balanceador-de-carga">Crear un Balanceador de Carga.<a class="headerlink" href="#crear-un-balanceador-de-carga" title="Permanent link">¶</a></h3>
 <ul>
 <li>
-<p>Vamos al menú de Instancias y pinchamos en <strong>Balanceadores de Carga</strong>.</p>
+<p>Vamos al menú de Instancias y pinchamos en Balanceadores de Carga.</p>
 </li>
 <li>
 <p>Vamos a crear un ALB, es decir un balanceador de carga por capa de aplicación, como son HTTP y HTTPS.</p>
@@ -1328,7 +1328,7 @@ sudo<span class="w"> </span>systemtctl<span class="w"> </span><span class="nb">e
 </ul>
 <h3 id="comprobar-correcto-funcionamiento">Comprobar correcto funcionamiento.<a class="headerlink" href="#comprobar-correcto-funcionamiento" title="Permanent link">¶</a></h3>
 <ul>
-<li>Una vez que se haya terminado de generar el balanceador de carga podemos acceder a su <strong>DNS</strong>.</li>
+<li>Una vez que se haya terminado de generar el balanceador de carga podemos acceder a su <code>DNS</code>.</li>
 </ul>
 <figure>
 <img src="imagenes/elb/8.png" width="1000">
