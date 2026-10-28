@@ -907,9 +907,9 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#practica" class="md-nav__link">
+  <a href="#demostracion-practica" class="md-nav__link">
     <span class="md-ellipsis">
-      Práctica.
+      Demostración Práctica.
     </span>
   </a>
   
@@ -1214,7 +1214,7 @@
 <li><code>Target Group</code>: Agrupación de las EC2.</li>
 <li><code>Application Load Balancer (ALB)</code>: Balanceador por HTTP. </li>
 </ul>
-<h2 id="practica">Práctica.<a class="headerlink" href="#practica" title="Permanent link">¶</a></h2>
+<h2 id="demostracion-practica">Demostración Práctica.<a class="headerlink" href="#demostracion-practica" title="Permanent link">¶</a></h2>
 <h3 id="crear-una-maquina-ec2">Crear una máquina EC2.<a class="headerlink" href="#crear-una-maquina-ec2" title="Permanent link">¶</a></h3>
 <ul>
 <li>
@@ -1295,8 +1295,14 @@ sudo<span class="w"> </span>systemtctl<span class="w"> </span><span class="nb">e
 <li>
 <p>Debemos tener en cuenta los siguientes parámetros:</p>
 <p>🔥 <strong>Nombre</strong>: Nombre del Grupo de Trabajo.</p>
-<p>🔥 <strong>Tipo</strong>: Va a ser un grupo de instancias EC2 de amazon.</p>
-<p>🔥 <strong>Protocolo</strong>: Va a ser HTTP pues las instancias van a trabajar con paquetes web HTTP.</p>
+<p>🔥 <strong>Tipo</strong>: Indica cómo se balanceará el tráfico entre este grupo de máquinas, lo cual luego limitará el tipo de balanceadores que podremos usar.</p>
+<div class="admonition important">
+<p class="admonition-title">En nuestro caso balancearemos por <code>Instancias</code>.</p>
+</div>
+<p>🔥 <strong>Protocolo</strong>: Se refiere al protocolo que se va a redirigir, en nuestro caso las peticiones HTTP pues no tenemos configurado HTTPS.</p>
+<div class="admonition important">
+<p class="admonition-title">Existe un <code>comprobador de estado</code> donde podemos indicar el fichero html exacto que se revisará para comprobar si ha caído un servidor.</p>
+</div>
 <p>🔥 <strong>VPC</strong>: La VPC es la red, debemos usar la red en la que están creadas las instancias web.</p>
 </li>
 <li>
@@ -1313,7 +1319,7 @@ sudo<span class="w"> </span>systemtctl<span class="w"> </span><span class="nb">e
 <p>Vamos al menú de Instancias y pinchamos en Balanceadores de Carga.</p>
 </li>
 <li>
-<p>Vamos a crear un ALB, es decir un balanceador de carga por capa de aplicación, como son HTTP y HTTPS.</p>
+<p>Vamos a crear un <code>ALB</code>, es decir un balanceador de carga por capa de aplicación, como son HTTP y HTTPS.</p>
 <p>🔥 <strong>Esquema</strong>: Vamos a seleccionar Internet, pues las peticiones de nuestros clientes vienen de Internet.</p>
 <p>🔥 <strong>VPC</strong>: Importante seleccionar la VPC de nuestras máquinas así como su zona de disponibilidad.</p>
 <p><figure>
