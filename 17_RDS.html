@@ -973,6 +973,24 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#seguridad" class="md-nav__link">
+    <span class="md-ellipsis">
+      Seguridad.
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alta-disponinbilidad" class="md-nav__link">
+    <span class="md-ellipsis">
+      Alta Disponinbilidad.
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#costes" class="md-nav__link">
     <span class="md-ellipsis">
       Costes.
@@ -982,27 +1000,9 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#implementacion-multi-az" class="md-nav__link">
+  <a href="#resumen" class="md-nav__link">
     <span class="md-ellipsis">
-      Implementación Multi-AZ.
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#implementacion-de-replica-de-lectura" class="md-nav__link">
-    <span class="md-ellipsis">
-      Implementación de réplica de lectura.
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#instantaneas" class="md-nav__link">
-    <span class="md-ellipsis">
-      Instantáneas.
+      Resumen.
     </span>
   </a>
   
@@ -1221,7 +1221,7 @@
 
 <div><h1 id="rds-relational-database-service">RDS (Relational Database Service).<a class="headerlink" href="#rds-relational-database-service" title="Permanent link">¶</a></h1>
 <ul>
-<li>Un RDS es un sistema operativo que incluye todo el software configurado e instalado para el uso directamente de un gestor de base de datos. </li>
+<li>Un RDS es un servicio que incluye todo el software configurado e instalado para el uso directamente de un gestor de base de datos (SGBD). </li>
 </ul>
 <div class="admonition note">
 <p class="admonition-title">SGBD.</p>
@@ -1232,8 +1232,11 @@
 <img src="imagenes/rds/4.PNG" width="1000">
 </figure>
 
+<div class="admonition note">
+<p class="admonition-title">Amazon Aurora es una SGBD compatible con MySQL y PostgreSQL creada y optimizada para AWS.</p>
+</div>
 <ul>
-<li>Se trata de un <ins class="critic"><strong>servicio administrado</strong></ins> y por tanto forma parte de un PaaS, es decir, no estamos contratando simplemente una máquina con un sistema operativo, si no también una serie de paquetes actualizados, configurados e instalados.</li>
+<li>Se trata de un <ins class="critic"><strong>servicio administrado</strong></ins> y por tanto forma parte de un <code>PaaS</code>, es decir, no estamos contratando simplemente una máquina con un sistema operativo, si no también una serie de paquetes actualizados, configurados e instalados.</li>
 </ul>
 <details class="question">
 <summary>¿Podemos instalar todo esto por nuestra cuenta en una EC2?</summary>
@@ -1243,37 +1246,30 @@
 <img src="imagenes/rds/5.png" width="1200">
 </figure>
 
-<div class="admonition warning">
-<p class="admonition-title">Seguridad.</p>
-<p>Por seguridad las RDS se suelen instanciar en VPC privadas y solo aceptan peticiones de las EC2 que necesiten acceder a ella.</p>
-<p>Esto tiene el inconveniente que no nos podemos conectar directamente a ella (tendremos que saltar desde una EC2), pero la protege al no estar alcanzable directamente desde Internet.</p>
-</div>
+<h2 id="seguridad">Seguridad.<a class="headerlink" href="#seguridad" title="Permanent link">¶</a></h2>
+<ul>
+<li>
+<p>Se suelen instanciar en <code>redes (VPC) privadas</code> inaccesibles desde Internet.</p>
+</li>
+<li>
+<p>Solo aceptan peticiones de las EC2/Servicios que necesiten acceder a ella.</p>
+</li>
+</ul>
 <figure>
 <img src="imagenes/rds/2.PNG" width="1200">
 </figure>
 
-<h2 id="costes">Costes.<a class="headerlink" href="#costes" title="Permanent link">¶</a></h2>
+<h2 id="alta-disponinbilidad">Alta Disponinbilidad.<a class="headerlink" href="#alta-disponinbilidad" title="Permanent link">¶</a></h2>
+<h3 id="implementacion-multi-az">Implementación Multi-AZ.<a class="headerlink" href="#implementacion-multi-az" title="Permanent link">¶</a></h3>
 <ul>
-<li>
-<p>Dentro de los parámetros que generan coste en un RDS destacan.</p>
-<p>🔥 Tiempo en funcionamiento.</p>
-<p>🔥 Tipo de Instancia: CPU, RAM, Disco Duro.</p>
-<p>🔥 Transacciones realizadas en la base de datos.</p>
-</li>
-</ul>
-<div class="admonition tip">
-<p class="admonition-title">Una transacción es una lectura o escritura en la base de datos.</p>
-</div>
-<h2 id="implementacion-multi-az">Implementación Multi-AZ.<a class="headerlink" href="#implementacion-multi-az" title="Permanent link">¶</a></h2>
-<ul>
-<li>La implementación Multi-AZ genera automáticamente una copia continua de la base de datos original en una zona de disponibilidad diferente (<strong>alta disponibilidad</strong>).</li>
+<li>La implementación Multi-AZ genera automáticamente una <code>copia continua</code> de la base de datos original en una zona de disponibilidad diferente.</li>
 </ul>
 <figure>
 <img src="imagenes/rds/3.PNG" width="1200">
 </figure>
 
 <ul>
-<li>La copia se hace de manera <strong>síncrona</strong>: Se escribe a la vez en la base de datos original y en la de respaldo.</li>
+<li>La copia se hace de manera <code>síncrona</code>: Se escribe a la vez en la base de datos original y en la de respaldo.</li>
 </ul>
 <details class="question">
 <summary>¿Cuándo usaríamos una implementación Multi-AZ?</summary>
@@ -1286,13 +1282,13 @@
 <ul>
 <li>Ante un fallo de la base de datos principal, <strong>automáticamente</strong> la de respaldo tomaría su función.</li>
 </ul>
-<h2 id="implementacion-de-replica-de-lectura">Implementación de réplica de lectura.<a class="headerlink" href="#implementacion-de-replica-de-lectura" title="Permanent link">¶</a></h2>
+<h3 id="implementacion-de-replica-de-lectura">Implementación de réplica de lectura.<a class="headerlink" href="#implementacion-de-replica-de-lectura" title="Permanent link">¶</a></h3>
 <ul>
 <li>
 <p>Se crea una base de datos en una zona de disponibilidad o región diferente.</p>
 </li>
 <li>
-<p>La replicación es asíncrona: Se escribe en la base de datos original y pasado un tiempo se actualizan todos los datos en la de respaldo.</p>
+<p>La replicación es <code>asíncrona</code>: Se escribe en la base de datos original y pasado un tiempo se actualizan todos los datos en la de respaldo.</p>
 </li>
 <li>
 <p>Ante un fallo de la base de datos original, de forma <strong>manual</strong>, la base de datos de respaldo puede tomar su lugar.</p>
@@ -1306,7 +1302,7 @@
 <img src="imagenes/rds/6.png" width="400">
 </figure>
 
-<h2 id="instantaneas">Instantáneas.<a class="headerlink" href="#instantaneas" title="Permanent link">¶</a></h2>
+<h3 id="instantaneas">Instantáneas.<a class="headerlink" href="#instantaneas" title="Permanent link">¶</a></h3>
 <ul>
 <li>
 <p>Una instantánea es una copia exacta de los datos en cierto momento (<strong>copia de seguridad</strong>).</p>
@@ -1323,7 +1319,24 @@
 </ul>
 <div class="admonition danger">
 <p class="admonition-title">Al crear una instantánea de los datos se congela toda la actividad en disco, lo que produce una pequeña interrupción en la disponibilidad del servicio, por tanto éstas se deben realizar cuando menor carga haya, generalmente de madrugada.</p>
-</div></div>
+</div>
+<h2 id="costes">Costes.<a class="headerlink" href="#costes" title="Permanent link">¶</a></h2>
+<ul>
+<li>
+<p>Dentro de los parámetros que generan coste en un RDS destacan.</p>
+<p>🔥 Tiempo en funcionamiento.</p>
+<p>🔥 Tipo de Instancia: CPU, RAM, Disco Duro.</p>
+<p>🔥 Instantáneas / Réplicas / MultiAZ.</p>
+<p>🔥 Transacciones realizadas en la base de datos.</p>
+</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Una transacción es una lectura o escritura en la base de datos.</p>
+</div>
+<h2 id="resumen">Resumen.<a class="headerlink" href="#resumen" title="Permanent link">¶</a></h2>
+<figure>
+<img src="imagenes/rds/10.png" width="1000">
+</figure></div>
 
 
 
