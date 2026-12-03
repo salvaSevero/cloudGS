@@ -1255,7 +1255,7 @@
 <p><strong>nombre-s3-input</strong>: Aquí subiremos las imágenes originales.</p>
 </li>
 <li>
-<p><strong>nombre-s3-input</strong>: Aquí subiremos las imágenes redimensionadas.</p>
+<p><strong>nombre-s3-output</strong>: Aquí subiremos las imágenes redimensionadas.</p>
 </li>
 </ul>
 <div class="admonition tip">
@@ -1286,7 +1286,7 @@
 </figure>
 
 <ul>
-<li>Crea la variable de entorno <strong>DEST_BUCKET</strong> con el nombre de tu S3 que se usará de salida (nombre-s3-input).</li>
+<li>Crea la variable de entorno <strong>DEST_BUCKET</strong> con el nombre de tu S3 que se usará de salida (nombre-s3-output).</li>
 </ul>
 <figure>
 <img src="imagenes/serverless/8.png" width="1200">
@@ -1328,7 +1328,7 @@
 </figure>
 
 <ul>
-<li>Preffix y Suffix es para evitar bucles infinitos pues le estaríamos diciendo que solo llame a la función lambda cuando la imagen introducida en el S3 empezara por cierto nombre.</li>
+<li>Prefix y Suffix es para evitar bucles infinitos pues le estaríamos diciendo que solo llame a la función lambda cuando la imagen introducida en el S3 empezara por cierto nombre.</li>
 </ul>
 <figure>
 <img src="imagenes/serverless/12.png" width="1200">
@@ -1364,6 +1364,25 @@
 <img src="imagenes/serverless/16.png" width="1200">
 </figure>
 
+<h3 id="ejemplo-de-configuracion-de-cors-en-una-politica">Ejemplo de configuración de CORS en una política.<a class="headerlink" href="#ejemplo-de-configuracion-de-cors-en-una-politica" title="Permanent link">¶</a></h3>
+<h4 id="ejemplo-que-permite-metodos-get-put-y-head-desde-cualquier-origen">Ejemplo que permite métodos GET, PUT y HEAD desde cualquier origen.<a class="headerlink" href="#ejemplo-que-permite-metodos-get-put-y-head-desde-cualquier-origen" title="Permanent link">¶</a></h4>
+<div class="highlight"><pre><span></span><code><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"AllowedHeaders"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">            </span><span class="s2">"*"</span>
+<span class="w">        </span><span class="p">],</span>
+<span class="w">        </span><span class="nt">"AllowedMethods"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">            </span><span class="s2">"GET"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"PUT"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"HEAD"</span>
+<span class="w">        </span><span class="p">],</span>
+<span class="w">        </span><span class="nt">"AllowedOrigins"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">            </span><span class="s2">"*"</span>
+<span class="w">        </span><span class="p">],</span>
+<span class="w">        </span><span class="nt">"ExposeHeaders"</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">]</span>
+</code></pre></div>
 <h2 id="practica-semiguiada">Práctica semiguiada.<a class="headerlink" href="#practica-semiguiada" title="Permanent link">¶</a></h2>
 <ul>
 <li>
